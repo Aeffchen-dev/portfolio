@@ -5,7 +5,9 @@ name: Update parallax image list
 # the home page and the archive page automatically show every image in the folder.
 on:
   push:
-    branches: [main]
+    # Every branch, so images uploaded to a feature branch show up in its
+    # preview/PR too, not only after they reach main.
+    branches: ["**"]
     paths:
       - "images/parallax/**"
   workflow_dispatch:
@@ -14,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: parallax-manifest
+  group: parallax-manifest-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

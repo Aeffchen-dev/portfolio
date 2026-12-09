@@ -3045,7 +3045,7 @@ quoteText.textContent = '“' + q.text + '”';
         const ARTICLE_FALLBACKS = ((window.PARALLAX_IMAGES && window.PARALLAX_IMAGES.length)
           ? window.PARALLAX_IMAGES
           : ['p01.png','p02.png','p03.png','p04.png','p05.png','p06.png','p07.png']
-        ).map(n => 'images/parallax/' + n);
+        ).map(n => 'images/parallax/' + encodeURIComponent(n));
         const cards = await Promise.all(shown.map(async (post, idx) => {
           const title = post.title?.rendered ? new DOMParser().parseFromString(post.title.rendered, 'text/html').body.textContent : 'Untitled';
           const slug = post.slug || '';
@@ -3157,7 +3157,7 @@ quoteText.textContent = '“' + q.text + '”';
       const AVAIL = (window.PARALLAX_IMAGES && window.PARALLAX_IMAGES.length)
         ? window.PARALLAX_IMAGES
         : AVAIL_FALLBACK;
-      const IMGS = AVAIL.map(n => 'images/parallax/' + n)
+      const IMGS = AVAIL.map(n => 'images/parallax/' + encodeURIComponent(n))
         .sort(() => Math.random() - 0.5);
 
       const COLS = 10, ROWS = 10;
