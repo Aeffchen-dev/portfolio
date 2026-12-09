@@ -415,7 +415,7 @@
     const AVAIL = (window.PARALLAX_IMAGES && window.PARALLAX_IMAGES.length)
       ? window.PARALLAX_IMAGES
       : AVAIL_FALLBACK;
-    const IMGS = AVAIL.map(n => `images/parallax/${n}`).sort(() => Math.random() - 0.5);
+    const IMGS = AVAIL.map(n => `images/parallax/${encodeURIComponent(n)}`).sort(() => Math.random() - 0.5);
 
     // Parallax: 3 speed tiers — columns scroll vertically at different speeds
     const COL_PAR  = [0.78, 1.22, 0.83, 1.17, 0.80, 1.20, 0.85, 1.15];
