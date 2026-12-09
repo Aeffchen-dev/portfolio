@@ -50,6 +50,14 @@ jobs:
             printf '\n];\n'
           } > "$out"
 
+      - name: Cache-bust parallax image manifest
+        # GitHub Pages serves JS with a 10-minute browser cache, so visitors
+        # could keep an old image list after a deploy. Version the URL per commit.
+        run: |
+          v="${GITHUB_SHA::7}"
+          sed -i "s#images/parallax/parallax-images.js\"#images/parallax/parallax-images.js?v=$v\"#g" *.html
+          grep -n "parallax-images.js" *.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
